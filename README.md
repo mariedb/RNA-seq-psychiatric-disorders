@@ -55,7 +55,12 @@ The column `description` in the metadata matches the sample columns of the count
 2. Place `GSE80655_counts.csv` and `GSE80655_metadata.csv` in the same folder as the notebooks.
 3. Run all cells from top to bottom, in the order of the parts. 
 
-**Google Colab:** upload both CSV files with the file panel (they are stored in `/content`, the working folder of the notebook). Uploaded files are removed when the session ends, so upload them again in a new session.
+**Google Colab.** Every notebook runs in its own Colab session, so files must be uploaded per notebook (file panel on the left → Upload). Uploaded files are removed when the session ends.
+
+- **Part 1 + 2:** upload `GSE80655_counts.csv` and `GSE80655_metadata.csv`. After running, download the two prepared files from the `processed/` folder in the file panel (right-click → Download):
+  - `GSE80655_log2_tmm_cpm_filtered.csv.gz`
+  - `GSE80655_metadata_qc.csv`
+- **Part 3 (and 4):** upload these two prepared files. The raw data are not needed.
 
 ## Main processing choices
 
