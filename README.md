@@ -3,7 +3,7 @@
 Group project for the course *Large-Scale Analysis of Biomedical Data* (Ghent University, academic year 2026–2027).
 
 **Group:** 23
-**Authors:** [Author 1], [Author 2], [Author 3], [Author 4]
+**Authors:** Marie De Bruycker, Irma Van Parys, Liv Cuyckens, Hannah Czorniczek
 
 ## Project overview
 
@@ -13,8 +13,8 @@ The project has four parts:
 
 | Part | Question / goal | Notebook |
 |---|---|---|
-| 1 | Explore, preprocess and quality-control the data | `?` |
-| 2 | Multivariable hypothesis: does *SLC17A7* expression differ between psychiatric diagnosis groups after accounting for brain region? | `?' |
+| 1 | Explore, preprocess and quality-control the data | `[notebook name]` |
+| 2 | Multivariable hypothesis: does *SLC17A7* expression differ between psychiatric diagnosis groups after accounting for brain region? | `[notebook name]` |
 | 3 | Multiple testing study | `[notebook name]` |
 | 4 | Machine learning application | `[notebook name]` |
 
@@ -24,19 +24,19 @@ The data come from Ramaker *et al.* (2017) and are publicly available in the Gen
 
 | File | Content |
 |---|---|
-| `data/GSE80655_counts.csv` | Raw read counts: 57,905 Ensembl genes (rows, column `gene_id`) × 281 samples (columns `SL…`) |
-| `data/GSE80655_metadata.csv` | Sample information: 281 samples × 11 variables (GEO accession, sample ID, brain region, diagnosis, age, sex, ethnicity, post-mortem interval, brain pH, donor ID) |
+| `GSE80655_counts.csv` | Raw read counts: 57,905 Ensembl genes (rows, column `gene_id`) × 281 samples (columns `SL…`) |
+| `GSE80655_metadata.csv` | Sample information: 281 samples × 11 variables (GEO accession, sample ID, brain region, diagnosis, age, sex, ethnicity, post-mortem interval, brain pH, donor ID) |
+
+**The data files are not included in this repository**. Obtain them from GEO (GSE80655) or from the course materials and place them in the same folder as the notebooks before running.
 
 The column `description` in the metadata matches the sample columns of the count matrix. The input files are never modified; all processing is done in the notebooks.
-
-The donors are identified only by pseudonymised codes in the public GEO record; this repository contains no additional personal data.
 
 ## Repository structure
 
 ```
 .
 ├── README.md
-├── data/                  # input files (unchanged)
+├── GSE80655_*.csv         # input files (not in the repository, see Data)
 ├── processed/             # prepared data written by Part 1 (created when the notebook runs)
 ├── results/               # figures and tables (created when the notebook runs)
 └── *.ipynb                # analysis notebooks, run in the order of the parts
@@ -52,15 +52,12 @@ The donors are identified only by pseudonymised codes in the public GEO record; 
 
    Package versions used in our run (printed in the first code cell of each notebook): numpy 2.4.6, pandas 2.2.3, scipy 1.16.3, matplotlib 3.10.0, seaborn 0.13.2, scikit-learn 1.6.1, statsmodels 0.15.0.
 
-2. Place `GSE80655_counts.csv` and `GSE80655_metadata.csv` in the folder `data/`.
-3. Open the notebooks from the repository root and run all cells from top to bottom, in the order of the parts. Part 1 writes the prepared data to `processed/`, which the later parts use.
+2. Place `GSE80655_counts.csv` and `GSE80655_metadata.csv` in the same folder as the notebooks.
+3. Run all cells from top to bottom, in the order of the parts. 
 
-**Google Colab:** clone the repository first and move into it, so that the relative paths work:
+**Google Colab:** upload both CSV files with the file panel (they are stored in `/content`, the working folder of the notebook). Uploaded files are removed when the session ends, so upload them again in a new session.
 
-```
-!git clone https://github.com/<user-or-organisation>/<repository>.git
-%cd <repository>
-```
+## Main processing choices
 
 All choices and their justification are documented in the notebooks.
 
@@ -69,4 +66,5 @@ All choices and their justification are documented in the notebooks.
 Ramaker RC, Bowling KM, Lasseigne BN, *et al.* Post-mortem molecular profiling of three psychiatric disorders. *Genome Medicine* 2017;9:72. https://doi.org/10.1186/s13073-017-0458-5
 
 ## Use of AI tools
-Claude (Anthropic) was used to review code and text; all analyses were checked and are the responsibility of the authors.
+
+Claude (Anthropic) was used to review code and text; all analyses were checked and are the responsibility of the authors....
