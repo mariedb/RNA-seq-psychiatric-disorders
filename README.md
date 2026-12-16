@@ -13,7 +13,7 @@ We analyse bulk RNA-seq data of post-mortem brain tissue from 96 donors (24 schi
 |---|---|---|
 | 1 | Explore, preprocess and quality-control the data | `Part 1 & 2 Final_Version.ipynb` |
 | 2 | Does *SLC17A7* expression differ between diagnosis groups after accounting for brain region? | `Part 1 & 2 Final_Version.ipynb` |
-| 3 | Which genes differ between schizophrenia and controls in the DLPFC (limma-voom, Benjamini–Hochberg)? | `Part 3_Final_Version.ipynb` |
+| 3 | Which genes differ between schizophrenia and controls in the DLPFC? | `Part 3_Final_Version.ipynb` |
 | 4 | Can gene expression in the AnCg predict the diagnosis of unseen donors? | `Part 4_Final_Version.ipynb` |
 
 ## Data
