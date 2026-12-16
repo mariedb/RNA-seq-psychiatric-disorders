@@ -9,14 +9,12 @@ Group project for the course *Large-Scale Analysis of Biomedical Data* (Ghent Un
 
 We analyse bulk RNA-seq data of post-mortem brain tissue from 96 donors (24 schizophrenia, 24 bipolar disorder, 24 major depressive disorder, 24 controls). Tissue was taken from up to three brain regions per donor (anterior cingulate cortex (AnCg), dorsolateral prefrontal cortex (DLPFC) and nucleus accumbens (nAcc)), for 281 samples in total.
 
-The project has four parts:
-
 | Part | Question / goal | Notebook |
 |---|---|---|
-| 1 | Explore, preprocess and quality-control the data | `[notebook name]` |
-| 2 | Multivariable hypothesis: does *SLC17A7* expression differ between psychiatric diagnosis groups after accounting for brain region? | `[notebook name]` |
-| 3 | Multiple testing study | `[notebook name]` |
-| 4 | Machine learning application | `[notebook name]` |
+| 1 | Explore, preprocess and quality-control the data | `Part 1 & 2 Final_Version.ipynb` |
+| 2 | Does *SLC17A7* expression differ between diagnosis groups after accounting for brain region? | `Part 1 & 2 Final_Version.ipynb` |
+| 3 | Which genes differ between schizophrenia and controls in the DLPFC (limma-voom, Benjamini–Hochberg)? | `Part 3_Final_Version.ipynb` |
+| 4 | Can gene expression in the AnCg predict the diagnosis of unseen donors? | `Part 4_Final_Version.ipynb` |
 
 ## Data
 
@@ -24,43 +22,41 @@ The data come from Ramaker *et al.* (2017) and are publicly available in the Gen
 
 | File | Content |
 |---|---|
-| `GSE80655_counts.csv` | Raw read counts: 57,905 Ensembl genes (rows, column `gene_id`) × 281 samples (columns `SL…`) |
-| `GSE80655_metadata.csv` | Sample information: 281 samples × 11 variables (GEO accession, sample ID, brain region, diagnosis, age, sex, ethnicity, post-mortem interval, brain pH, donor ID) |
+| `GSE80655_counts.csv` | Raw read counts: 57,905 Ensembl genes × 281 samples |
+| `GSE80655_metadata.csv` | Sample information: 281 samples × 11 variables |
 
-**The data files are not included in this repository**. Obtain them from GEO (GSE80655) or from the course materials and place them in the same folder as the notebooks before running.
+**The raw input files are not included in this repository.** Obtain them from GEO or from the course materials.
 
-The column `description` in the metadata matches the sample columns of the count matrix. The input files are never modified; all processing is done in the notebooks.
+The folder `processed/` contains the prepared data written by Part 1, so Parts 3 and 4 can be run without running Part 1 first:
+
+| File | Content | Used in |
+|---|---|---|
+| `GSE80655_log2_tmm_cpm_filtered.csv.gz` | Filtered and normalized expression, log2(TMM-CPM + 1), 18,693 genes × 278 samples | Parts 3 and 4 |
+| `GSE80655_counts_filtered.csv.gz` | Raw counts of the same genes and samples | Part 3 |
+| `GSE80655_metadata_qc.csv` | Metadata of the 278 samples with imputed pH and QC variables | Parts 3 and 4 |
+| `gene_symbols.csv` | Gene names and chromosomes (Ensembl GRCh37, from the annotables package) | Part 4 |
 
 ## Repository structure
 
 ```
 .
 ├── README.md
-├── GSE80655_*.csv         # input files (not in the repository, see Data)
-├── processed/             # prepared data written by Part 1 (created when the notebook runs)
-├── results/               # figures and tables (created when the notebook runs)
-└── *.ipynb                # analysis notebooks, run in the order of the parts
+├── Part 1 & 2 Final_Version.ipynb
+├── Part 3_Final_Version.ipynb
+├── Part 4_Final_Version.ipynb
+├── processed/      # prepared data (see Data)
+└── results/        # figures and tables (created when the notebooks run)
 ```
 
 ## How to run
 
-1. Install Python (we used 3.13) and the required packages:
+Run the notebooks from top to bottom, in the order of the parts.
 
-   ```
-   pip install numpy pandas scipy matplotlib seaborn scikit-learn statsmodels
-   ```
+**Google Colab.** Every notebook runs in its own Colab session, so files must be uploaded per notebook.
 
-   Package versions used in our run (printed in the first code cell of each notebook): numpy 2.4.6, pandas 2.2.3, scipy 1.16.3, matplotlib 3.10.0, seaborn 0.13.2, scikit-learn 1.6.1, statsmodels 0.15.0.
-
-2. Place `GSE80655_counts.csv` and `GSE80655_metadata.csv` in the same folder as the notebooks.
-3. Run all cells from top to bottom, in the order of the parts. 
-
-**Google Colab.** Every notebook runs in its own Colab session, so files must be uploaded per notebook (file panel on the left → Upload). Uploaded files are removed when the session ends.
-
-- **Part 1 + 2:** upload `GSE80655_counts.csv` and `GSE80655_metadata.csv`. After running, download the two prepared files from the `processed/` folder in the file panel (right-click → Download):
-  - `GSE80655_log2_tmm_cpm_filtered.csv.gz`
-  - `GSE80655_metadata_qc.csv`
-- **Part 3 (and 4):** upload these two prepared files. The raw data are not needed.
+- **Part 1 + 2:** upload `GSE80655_counts.csv` and `GSE80655_metadata.csv`.
+- **Part 3:** upload the three files of `processed/` used in Part 3.
+- **Part 4:** upload `GSE80655_log2_tmm_cpm_filtered.csv.gz`, `GSE80655_metadata_qc.csv` and also the raw `GSE80655_counts.csv` (needed for the check with preprocessing on the training donors only).
 
 ## Main processing choices
 
@@ -72,4 +68,4 @@ Ramaker RC, Bowling KM, Lasseigne BN, *et al.* Post-mortem molecular profiling o
 
 ## Use of AI tools
 
-Claude (Anthropic) was used to review code and text; all analyses were checked and are the responsibility of the authors....
+Claude (Anthropic) and ChatGPT (OpenAI) were used to help write, review and debug code and text. All analyses were checked by the authors, who take full responsibility for the work.
